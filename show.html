@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="glass p-4 mb-3">
+    <h3 class="mb-1">{{ show['movie_title'] }}</h3>
+    <div class="show-header-info">
+      {{ show['theater_name'] }} — {{ show['screen_name'] }} &nbsp;•&nbsp;
+      Start: {{ show['start_time'] }} &nbsp;•&nbsp; Price: ₹<span id="price">{{ show['price'] }}</span>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="glass p-3">
+        <div class="legend">
+          <span class="dot dot-free"></span><span class="small me-3">Free</span>
+          <span class="dot dot-sel"></span><span class="small me-3">Selected</span>
+          <span class="dot dot-book"></span><span class="small">Booked</span>
+        </div>
+
+        <form method="post" action="{{ url_for('book') }}" id="bookForm">
+          <input type="hidden" name="show_id" value="{{ show['id'] }}">
+
+          <div class="seat-map mb-3">
+            {% for s in seats %}
+              <label class="seat {% if s['is_booked'] %}booked{% endif %}">
+                {% if not s['is_booked'] %}
+                  <input type="checkbox" name="seat" value="{{ s['seat_number'] }}">
+                  <span>{{ s['seat_number'] }}</span>
+                {% else %}
+                  <span>{{ s['seat_number'] }}</span>
+                {% endif %}
+              </label>
+            {% endfor %}
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="glass p-3">
+                <h6 class="mb-2">Your details</h6>
+                <input class="form-control mb-2" name="name" placeholder="Name" value="{{ current_user()['name'] if current_user() else '' }}" required>
+                <input class="form-control" name="email" type="email" placeholder="Email (optional)" value="{{ current_user()['email'] if current_user() else '' }}">
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="glass p-3">
+                <h6 class="mb-2">Summary</h6>
+                <div class="d-flex justify-content-between"><span>Seats selected</span><strong id="seatCount">0</strong></div>
+                <div class="d-flex justify-content-between"><span>Total</span><strong>₹<span id="total">0</span></strong></div>
+                <button class="btn btn-success w-100 mt-2" type="submit">Book Selected Seats</button>
+              </div>
+            </div>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function(){
+    const price = parseFloat(document.getElementById('price').textContent || '0');
+    const totalEl = document.getElementById('total');
+    const countEl = document.getElementById('seatCount');
+    const boxes = Array.from(document.querySelectorAll('.seat input[type=checkbox]'));
+    function recalc(){
+      const count = boxes.filter(b => b.checked).length;
+      countEl.textContent = count;
+      totalEl.textContent = (count * price).toFixed(2);
+    }
+    boxes.forEach(b => b.addEventListener('change', recalc));
+    recalc();
+  })();
+</script>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="glass p-4 mb-3">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h2 class="mb-1">{{ movie['title'] }}</h2>
+        <p class="text-muted mb-0">{{ movie['description'] }}</p>
+      </div>
+      <div class="d-flex gap-2">
+        <a class="btn btn-primary" href="{{ url_for('add_show', movie_id=movie['id']) }}">➕ Add Show</a>
+        {% if current_user() and current_user()['role'] == 'admin' %}
+          <form method="post" action="{{ url_for('delete_movie', movie_id=movie['id']) }}"
+                onsubmit="return confirm('Delete this movie and all its shows/bookings?');">
+            <button class="btn btn-outline-danger" type="submit">🗑️ Delete</button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="glass p-3">
+    <h4 class="mb-3">Shows</h4>
+    <ul class="list-group list-group-flush">
+      {% for s in shows %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong>{{ s['theater_name'] }}</strong> — {{ s['screen_name'] }}
+            <div class="show-item-meta small">{{ s['start_time'] }} • ₹{{ s['price'] }}</div>
+          </div>
+          <div class="d-flex gap-2">
+            <a class="btn btn-success btn-sm" href="{{ url_for('show_detail', show_id=s['id']) }}">Book</a>
+            {% if current_user() and current_user()['role'] == 'admin' %}
+              <form method="post" action="{{ url_for('delete_show', show_id=s['id']) }}"
+                    onsubmit="return confirm('Delete this show (and its bookings)?');">
+                <button class="btn btn-outline-danger btn-sm" type="submit">Delete</button>
+              </form>
+            {% endif %}
+          </div>
+        </li>
+      {% else %}
+        <li class="list-group-item">No shows for this movie.</li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endblock %}

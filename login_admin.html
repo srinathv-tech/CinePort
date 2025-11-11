@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-center">
+  <div class="glass p-4 p-md-5" style="max-width: 440px; width: 100%;">
+    <div class="text-center mb-3">
+      <div class="mb-2" style="font-size: 2rem;">🛠️</div>
+      <h2 class="mb-1">Admin Login</h2>
+      <p class="text-muted mb-0">Sign in to manage movies, screens & shows</p>
+    </div>
+
+    <form method="post" autocomplete="off">
+      <div class="mb-3">
+        <label class="form-label" for="admin-email">Email</label>
+        <input id="admin-email" class="form-control" name="email" type="email" placeholder="admin@example.com" required>
+      </div>
+      <div class="mb-2">
+        <label class="form-label" for="admin-pass">Password</label>
+        <input id="admin-pass" class="form-control" name="password" type="password" placeholder="••••••••" required>
+      </div>
+      <div class="d-grid mt-3">
+        <button class="btn btn-warning" type="submit">Login as Admin</button>
+      </div>
+    </form>
+
+    <hr class="border-secondary my-4">
+    <div class="text-center">
+      <small class="text-muted">Looking for customer login?</small><br>
+      <a class="btn btn-outline-light btn-sm mt-2" href="{{ url_for('login') }}">Go to Customer Login</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

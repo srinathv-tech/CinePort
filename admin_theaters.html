@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="glass p-4">
+  <h2 class="mb-3">Theaters</h2>
+  {% if theaters %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr><th>Name</th><th>Location</th><th>Screens</th><th>Upcoming Shows</th><th></th></tr>
+        </thead>
+        <tbody>
+        {% for t in theaters %}
+          <tr>
+            <td>{{ t['name'] }}</td>
+            <td class="text-muted small">{{ t['location'] }}</td>
+            <td>{{ t['screens'] }}</td>
+            <td>{{ t['upcoming_shows'] }}</td>
+            <td class="text-end">
+              <a class="btn btn-primary btn-sm" href="{{ url_for('admin_theater_detail', theater_id=t['id']) }}">View</a>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>No theaters found.</p>
+  {% endif %}
+</div>
+{% endblock %}

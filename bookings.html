@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="glass p-4">
+    <h3 class="mb-3">{{ title or 'Bookings' }}</h3>
+    {% if bookings %}
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Movie</th>
+              <th>Seat</th>
+              {% if show_user_cols %}<th>Name</th><th>Email</th>{% endif %}
+              <th>Show Time</th>
+              <th>Booked At</th>
+              <th>Price</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for b in bookings %}
+            <tr>
+              <td>{{ b['id'] }}</td>
+              <td>{{ b['movie_title'] }}</td>
+              <td><span class="badge text-bg-primary">{{ b['seat_number'] }}</span></td>
+              {% if show_user_cols %}<td>{{ b['user_name'] }}</td><td class="text-muted small">{{ b['user_email'] }}</td>{% endif %}
+              <td class="text-muted small">{{ b['start_time'] }}</td>
+              <td class="text-muted small">{{ b['booking_time'] }}</td>
+              <td>₹{{ "%.2f"|format(b['price']) }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="mb-0">No bookings to show.</p>
+    {% endif %}
+  </div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="glass p-4 mb-3">
+    <h2 class="mb-0">Now Showing</h2>
+  </div>
+
+  <div class="grid">
+    {% for m in movies %}
+      <div class="glass p-3">
+        <h5 class="mb-1">{{ m['title'] }}</h5>
+        <div class="movie-meta small mb-2">
+          <strong>Language:</strong> {{ m['language'] or '—' }} &nbsp;•&nbsp;
+          <strong>Duration:</strong> {{ m['duration_min'] or '—' }} min
+        </div>
+        <p class="mb-3">{{ m['description'] or '' }}</p>
+
+        <div class="d-flex gap-2">
+          <a class="btn btn-primary btn-sm" href="{{ url_for('movie_detail', movie_id=m['id']) }}">View Shows</a>
+
+          {% if current_user() and current_user()['role'] == 'admin' %}
+            <form method="post" action="{{ url_for('delete_movie', movie_id=m['id']) }}"
+                  onsubmit="return confirm('Delete movie {{ m['title'] }}? This will remove all shows and bookings.');">
+              <button class="btn btn-outline-danger btn-sm" type="submit">Delete</button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+    {% else %}
+      <div class="glass p-4">No movies available.</div>
+    {% endfor %}
+  </div>
+{% endblock %}

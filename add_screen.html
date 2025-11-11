@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-center">
+  <div class="glass p-4 p-md-5" style="max-width: 650px; width: 100%;">
+    <h2 class="mb-3">Add Screen</h2>
+
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label">Theater</label>
+        <select class="form-select" name="theater_id" required>
+          {% for t in theaters %}
+            <option value="{{ t['id'] }}">{{ t['name'] }} — {{ t['location'] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Screen name</label>
+          <input class="form-control" name="name" required placeholder="e.g., Screen A">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Total seats</label>
+          <input class="form-control" name="total_seats" type="number" min="1" value="40">
+        </div>
+      </div>
+
+      <div class="d-grid mt-4">
+        <button class="btn btn-primary" type="submit">Add Screen</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

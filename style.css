@@ -1,0 +1,248 @@
+/* Global look */
+:root {
+  --glass-bg: rgba(255,255,255,0.08);
+  --glass-stroke: rgba(255,255,255,0.2);
+}
+html, body { height: 100%; }
+body { font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+
+/* Soft gradient background with subtle film texture */
+.app-bg {
+  position: fixed; inset: 0; z-index: -1;
+  background: linear-gradient(135deg, #0a0f18 10%, #0f2238 60%, #08111c);
+}
+
+
+/* Glass card utility - increased opacity */
+.glass {
+  background: rgba(255, 255, 255, 0.14);   /* was 0.08 → now more visible */
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 16px;
+  box-shadow: 0 14px 40px rgba(0,0,0,.35);
+  color: #f4f7ff; /* ✅ make text bright inside cards */
+}
+
+.glass h2, .glass h3, .glass h4, .glass h5,
+.glass p, .glass small, .glass span {
+  color: #f4f7ff !important;
+}
+
+.btn-primary {
+  background: #4c8dff;
+  border-color: #3a6fe0;
+}
+.btn-primary:hover {
+  background: #6ea0ff;
+}
+
+
+/* Movie cards grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+/* Seat map */
+.seat-map { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; max-width: 560px; }
+.seat {
+  position: relative; display: inline-block; padding: 10px 0; text-align: center;
+  border-radius: 10px; user-select: none; font-weight: 600; letter-spacing: .3px;
+  background: #e9f3ff; border: 1px solid #cfe2ff; color: #0b3b74;
+  transition: transform .1s ease, box-shadow .2s ease;
+}
+.seat:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,.12); }
+.seat.booked { background:#ffd9d9; border-color:#ffb3b3; color:#8a2b2b; cursor: not-allowed; }
+.seat input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.seat input:checked + span { 
+  background:#d1f7d6; border-color:#9be3a3; color:#1f6b2b; 
+  box-shadow: inset 0 0 0 2px #5fd47d; 
+}
+.seat > span { display:block; padding: 8px 0; border-radius: 10px; }
+
+/* Legends and panels */
+.legend { display:flex; gap:12px; align-items:center; margin: 10px 0 16px; }
+.legend .dot { width:16px; height:16px; border-radius:4px; display:inline-block; border:1px solid rgba(0,0,0,.1); }
+.dot-free { background:#e9f3ff; border-color:#cfe2ff; }
+.dot-sel  { background:#d1f7d6; border-color:#9be3a3; }
+.dot-book { background:#ffd9d9; border-color:#ffb3b3; }
+
+.table thead { background: #0f172a; color: #fff; }
+
+/* Make form text readable on dark glass cards */
+.glass input,
+.glass select,
+.glass textarea {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  color: #ffffff !important;
+}
+
+.glass input::placeholder,
+.glass textarea::placeholder {
+  color: #e6e6e6 !important;
+}
+
+/* Form labels inside glass */
+.glass label, .glass h2, .glass h3, .glass h4, .glass p {
+  color: #ffffff !important;
+}
+
+.btn-outline-light {
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Make all form fields readable on dark glass background */
+.glass input,
+.glass select,
+.glass textarea,
+.glass .form-control,
+.glass .form-select {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  color: #ffffff !important;
+}
+
+/* Fix dark text inside dropdown items */
+.glass select option {
+  background: #1b2940 !important;
+  color: #ffffff !important;
+}
+
+/* Make placeholder text light grey */
+.glass input::placeholder,
+.glass textarea::placeholder {
+  color: #dcdcdc !important;
+}
+
+/* Ensure all labels + headings inside cards are bright */
+.glass label,
+.glass h2,
+.glass h3,
+.glass h4,
+.glass h5,
+.glass p,
+.glass small {
+  color: #ffffff !important;
+}
+
+/* --- Seat label text contrast fixes --- */
+.seat > span {                 /* free seat text */
+  color: #0b3b74 !important;
+}
+
+.seat input:checked + span {   /* selected seat text */
+  color: #1f6b2b !important;
+}
+
+.seat.booked > span {          /* booked seat text */
+  color: #8a2b2b !important;
+}
+
+/* Make movie info text visible in movie cards */
+.movie-meta {
+  color: #d6e4ff !important;  /* soft light blue for readability */
+  font-weight: 500;
+}
+
+/* Override Bootstrap muted text on dark backgrounds */
+.text-muted, .small.text-muted, .movie-meta small {
+  color: #cfd7e6 !important;
+}
+
+/* Show detail header text fix */
+.show-header-info {
+  color: #e8efff !important;
+  font-weight: 500;
+  opacity: 0.95;
+}
+
+/* Better dark-friendly table styles inside glass cards */
+.glass .table {
+  --bs-table-bg: transparent;                 /* kill Bootstrap's white bg */
+  --bs-table-striped-bg: rgba(255,255,255,0.04);
+  --bs-table-hover-bg: rgba(255,255,255,0.08);
+  color: #eaf2ff;                              /* base cell text */
+}
+
+.glass .table thead th {
+  background: rgba(255,255,255,0.06);
+  color: #ffffff;
+  border-bottom-color: rgba(255,255,255,0.12);
+}
+
+.glass .table tbody tr {
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(255,255,255,0.08);
+}
+
+.glass .table tbody tr:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+.glass .table td,
+.glass .table th {
+  color: #eaf2ff !important;
+}
+
+/* readable “muted” timestamps */
+.glass .table .text-muted,
+.glass .table td.text-muted,
+.glass .table .small.text-muted {
+  color: #cfe0ff !important;
+  font-weight: 500;
+}
+
+/* FORCE readability for show list metadata */
+.show-item-meta,
+.show-item-meta small,
+.show-item-meta .text-muted {
+  color: #312d2d !important;   /* pure visible white */
+  opacity: 1 !important;       /* override bootstrap fade */
+  font-weight: 600 !important;
+}
+
+/* Fix unreadable text inside theater screens list */
+.glass .list-group-item {
+  background: rgba(255,255,255,0.08) !important;
+  color: #ffffff !important;        /* main text color */
+  border-color: rgba(255,255,255,0.15) !important;
+}
+
+/* Force seat count text to be visible */
+.glass .list-group-item .text-muted,
+.glass .list-group-item span,
+.glass .list-group-item small {
+  color: #e9eefe !important;        /* soft bright bluish white */
+  opacity: 1 !important;            /* remove faded effect */
+  font-weight: 500;
+}
+
+/* Make theater location text clearly visible */
+.show-item-meta,
+.show-item-meta small {
+  color: #ffffff !important;      /* bright white text */
+  opacity: 1 !important;          /* remove fade */
+  font-weight: 500 !important;    /* make it readable */
+}
+
+.logo-text {
+  font-family: "Poppins", "Montserrat", sans-serif;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #f1d28b; /* warm gold */
+  text-shadow:
+    0 0 6px rgba(255, 222, 140, 0.9),
+    0 0 18px rgba(255, 180, 55, 0.5),
+    0 0 32px rgba(255, 160, 60, 0.35);
+}
+
+
+

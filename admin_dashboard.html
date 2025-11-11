@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="glass p-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Admin Dashboard</h2>
+    <small class="text-muted">Snapshot of bookings & revenue</small>
+  </div>
+
+  <!-- KPIs -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-2"><div class="glass p-3"><div class="small text-muted">Total Revenue</div><h4>₹{{ "%.2f"|format(kpis['total_revenue'] or 0) }}</h4></div></div>
+    <div class="col-md-2"><div class="glass p-3"><div class="small text-muted">Revenue Today</div><h4>₹{{ "%.2f"|format(kpis['revenue_today'] or 0) }}</h4></div></div>
+    <div class="col-md-2"><div class="glass p-3"><div class="small text-muted">Tickets Sold</div><h4>{{ kpis['total_bookings'] }}</h4></div></div>
+    <div class="col-md-2"><div class="glass p-3"><div class="small text-muted">Shows</div><h4>{{ kpis['total_shows'] }}</h4></div></div>
+    <div class="col-md-2"><div class="glass p-3"><div class="small text-muted">Movies</div><h4>{{ kpis['total_movies'] }}</h4></div></div>
+  </div>
+
+  <!-- Charts + Tables -->
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="glass p-3">
+        <h5 class="mb-3">Revenue (last 7 days)</h5>
+        <canvas id="rev7"></canvas>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="glass p-3">
+        <h5 class="mb-3">Top Movies</h5>
+        <table class="table table-hover">
+          <thead><tr><th>Movie</th><th>₹</th><th>🎟</th></tr></thead>
+          <tbody>
+          {% for r in top_movies %}
+            <tr><td>{{ r['title'] }}</td><td>{{ "%.2f"|format(r['revenue'] or 0) }}</td><td>{{ r['tickets'] }}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="glass p-3 mt-4">
+    <h5 class="mb-3">Latest Shows (seats sold)</h5>
+    <table class="table table-hover">
+      <thead><tr><th>Show</th><th>Time</th><th>Sold</th></tr></thead>
+      <tbody>
+      {% for s in seats_by_show %}
+        <tr>
+          <td>{{ s['title'] }}</td>
+          <td class="text-muted small">{{ s['start_time'] }}</td>
+          <td>{{ s['sold'] }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  const labels = {{ rev_7 | map(attribute='d') | list | tojson }};
+  const data   = {{ rev_7 | map(attribute='amt') | list | tojson }};
+  const ctx = document.getElementById('rev7');
+  new Chart(ctx, {
+    type: 'line',
+    data: { labels, datasets: [{ label: '₹', data, tension: .3, fill: true }] },
+    options: { plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true}} }
+  });
+</script>
+{% endblock %}

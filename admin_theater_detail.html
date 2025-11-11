@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="glass p-4 mb-3">
+  <div class="d-flex justify-content-between align-items-center">
+    <div>
+      <h2 class="mb-1">{{ theater['name'] }}</h2>
+      <div class="show-item-meta small">{{ theater['location'] }}</div>
+    </div>
+    <a class="btn btn-outline-light" href="{{ url_for('admin_theaters') }}">← Back to Theaters</a>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="glass p-3">
+      <h5 class="mb-3">Movies Running</h5>
+      <ul class="list-group list-group-flush">
+        {% if movies_running %}
+          {% for m in movies_running %}
+            <li class="list-group-item">{{ m['title'] }}</li>
+          {% endfor %}
+        {% else %}
+          <li class="list-group-item">No movies scheduled.</li>
+        {% endif %}
+      </ul>
+    </div>
+
+    <div class="glass p-3 mt-4">
+      <h5 class="mb-3">Screens</h5>
+      <ul class="list-group list-group-flush">
+        {% for sc in screens %}
+          <li class="list-group-item d-flex justify-content-between">
+            <span>{{ sc['name'] }}</span>
+            <span class="small text-muted">Seats: {{ sc['total_seats'] }}</span>
+          </li>
+        {% else %}
+          <li class="list-group-item">No screens.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="glass p-3">
+      <h5 class="mb-3">Upcoming Shows</h5>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead><tr><th>Movie</th><th>Screen</th><th>Start</th><th>Price</th><th></th></tr></thead>
+          <tbody>
+          {% for s in shows %}
+            <tr>
+              <td>{{ s['movie_title'] }}</td>
+              <td>{{ s['screen_name'] }}</td>
+              <td class="text-muted small">{{ s['start_time'] }}</td>
+              <td>₹{{ "%.2f"|format(s['price']) }}</td>
+              <td class="text-end">
+                <a class="btn btn-success btn-sm" href="{{ url_for('show_detail', show_id=s['id']) }}">Open</a>
+              </td>
+            </tr>
+          {% else %}
+            <tr><td colspan="5">No upcoming shows.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

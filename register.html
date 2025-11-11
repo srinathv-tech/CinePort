@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-center">
+  <div class="glass p-4 p-md-5" style="max-width: 520px; width: 100%;">
+    <div class="text-center mb-3">
+      <div class="mb-2" style="font-size: 2rem;">🎟️</div>
+      <h2 class="mb-1">Create Your Account</h2>
+      <p class="text-muted mb-0">Book seats faster and track your bookings</p>
+    </div>
+
+    <form method="post" autocomplete="off">
+      <div class="row g-3">
+        <div class="col-12">
+          <label class="form-label" for="reg-name">Name</label>
+          <input id="reg-name" class="form-control" name="name" placeholder="Your full name" required>
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="reg-email">Email</label>
+          <input id="reg-email" class="form-control" name="email" type="email" placeholder="you@example.com" required>
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="reg-pass">Password</label>
+          <input id="reg-pass" class="form-control" name="password" type="password" placeholder="Choose a strong password" required>
+        </div>
+      </div>
+
+      <div class="d-grid mt-4">
+        <button class="btn btn-primary" type="submit">Create Account</button>
+      </div>
+    </form>
+
+    <hr class="border-secondary my-4">
+    <div class="text-center">
+      <small class="text-muted">Already have an account?</small><br>
+      <a class="btn btn-outline-light btn-sm mt-2" href="{{ url_for('login') }}">Customer Login</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
